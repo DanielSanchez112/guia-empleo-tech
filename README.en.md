@@ -55,4 +55,4 @@ Your AI creates a [profile](skills/empleo-tech/references/ficha.md). Save it and
 
 ## Contribute
 
-Edit only `skills/`, then run `python3 scripts/construir.py`. Everything in `docs/` except `index.html` is generated. [MIT license](LICENSE).
+Edit `skills/`, then run `python3 scripts/construir.py` to regenerate `guia-completa.md`, `datos.js` and `descargas/` in `docs/`. [MIT license](LICENSE); the web fonts, Londrina Solid and Chivo, use the [SIL Open Font License](docs/fuentes).

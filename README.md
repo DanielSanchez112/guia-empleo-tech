@@ -53,10 +53,10 @@ La IA crea una [ficha de perfil](skills/empleo-tech/references/ficha.md). Guárd
 
 ## Mejorar el proyecto
 
-Edita solo `skills/`; los archivos de `docs/`, salvo `index.html`, se generan. Para agregar un puesto, crea `puesto-nombre.md` en `plan-de-estudio-tech`, `proyecto-portafolio-tech` y `entrevistas-tech`, enlázalo en cada `SKILL.md` y agrégalo a las listas de `docs/index.html`. Después ejecuta:
+Edita solo `skills/`; en `docs/`, `guia-completa.md`, `datos.js` y `descargas/` se generan. Para agregar un puesto, crea `puesto-nombre.md` en `plan-de-estudio-tech`, `proyecto-portafolio-tech` y `entrevistas-tech`, enlázalo en cada `SKILL.md` y agrégalo a las listas de `docs/web.js`. Después ejecuta:
 
 ```bash
 python3 scripts/construir.py
 ```
 
-Licencia [MIT](LICENSE): puedes usarlo, cambiarlo y compartirlo.
+Licencia [MIT](LICENSE): puedes usarlo, cambiarlo y compartirlo. Las letras de la web, Londrina Solid y Chivo, usan la [SIL Open Font License](docs/fuentes).
