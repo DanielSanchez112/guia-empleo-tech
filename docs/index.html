@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu guía para trabajar en tecnología</title>
+<meta name="description" content="Crea una guía gratuita y personalizada para conseguir trabajo en tecnología con la IA que ya usas.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f7,#111715);--card:light-dark(#fff,#1a2320);--ink:light-dark(#17211d,#e8efec);--mute:light-dark(#4d5c56,#a3b3ac);--line:light-dark(#8a9a93,#64756e);--ac:light-dark(#0b6b4f,#6fd3ae);--on:light-dark(#fff,#0d1512)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 system-ui,sans-serif}
+header,main,footer{max-width:46rem;margin:auto;padding:1.25rem}
+header{padding-top:2rem}
+.top{display:flex;justify-content:flex-end}
+h1{font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.15;margin:.75rem 0;text-wrap:balance}
+h2{font-size:1.35rem;margin:0 0 .75rem}
+p{margin:.5rem 0}
+.mute{color:var(--mute)}
+section{background:var(--card);border-radius:.75rem;padding:1.25rem;margin-bottom:1.25rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+label{display:block;font-weight:600}
+select,input,textarea,button{font:inherit;color:inherit;border-radius:.5rem;border:1px solid var(--line);background:var(--bg);padding:.65rem .75rem;min-height:2.75rem}
+select,input,textarea{display:block;width:100%;margin-top:.3rem;font-weight:400}
+textarea{resize:vertical}
+button{cursor:pointer;font-weight:600}
+.pri{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+a{color:var(--ac)}
+li{margin:.35rem 0}
+code{overflow-wrap:anywhere}
+#salida{font:.875rem/1.5 ui-monospace,monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><button type="button" id="idioma" lang="en">English</button></div>
+  <h1 data-t="titulo"></h1>
+  <p data-t="lema"></p>
+</header>
+<main>
+  <section>
+    <h2 data-t="h1"></h2>
+    <form id="f">
+      <div class="grid">
+        <label><span data-t="situacion"></span><select name="situacion"></select></label>
+        <label><span data-t="puesto"></span><select name="puesto"></select></label>
+        <label><span data-t="horas"></span><select name="horas"></select></label>
+        <label><span data-t="etapa"></span><select name="etapa"></select></label>
+        <label><span data-t="pais"></span><input name="pais" maxlength="60" autocomplete="off"></label>
+        <label><span data-t="ingles"></span><select name="ingles"></select></label>
+      </div>
+      <p><label><span data-t="sabe"></span><textarea name="sabe" rows="3" maxlength="1500"></textarea></label></p>
+      <p class="mute" data-t="privado"></p>
+      <div class="row"><button class="pri" data-t="crear"></button></div>
+    </form>
+  </section>
+  <section id="res" hidden>
+    <h2 id="listo" tabindex="-1" data-t="h2"></h2>
+    <p data-t="uso"></p>
+    <div class="row"><button type="button" class="pri" id="copiar" data-t="copiar"></button><button type="button" id="bajar" data-t="bajar"></button></div>
+    <p id="estado" role="status"></p>
+    <label><span data-t="texto"></span><textarea id="salida" rows="8" readonly></textarea></label>
+  </section>
+  <section>
+    <h2 data-t="h3"></h2>
+    <p data-t="skills"></p>
+    <p><code>npx skills add DanielSanchez112/guia-empleo-tech</code></p>
+    <p data-t="zip"></p>
+    <ul id="zips"></ul>
+  </section>
+</main>
+<footer class="mute"><p><span data-t="pie"></span> <a href="https://github.com/DanielSanchez112/guia-empleo-tech">GitHub</a> · <a href="guia-completa.md" download data-t="todo"></a></p></footer>
+<script src="datos.js"></script>
+<script>
+const T={
+es:{titulo:"Tu guía para trabajar en tecnología",lema:"Responde siete preguntas y llévate una guía gratuita para usar con la IA que ya tienes: ChatGPT, Claude, Gemini u otra.",
+h1:"Cuéntanos dónde estás",situacion:"Tu situación",puesto:"Puesto que te interesa",horas:"Horas libres por semana",etapa:"Lo que necesitas ahora",pais:"País donde buscas (opcional)",ingles:"Nivel de inglés",sabe:"¿Qué sabes hacer? Cuenta también otros trabajos (opcional)",
+privado:"Tus respuestas no salen de esta página. No escribas teléfono, dirección, documentos ni datos de tu empresa.",crear:"Crear mi guía",
+h2:"Tu guía está lista",uso:"Copia el texto y pégalo en un chat nuevo. Si el chat dice que es muy largo, descarga el archivo y adjúntalo con el mensaje: «Sigue esta guía conmigo».",copiar:"Copiar guía",bajar:"Descargar archivo",texto:"Texto de tu guía",copiado:"Guía copiada. Pégala en tu chat.",nocopia:"No se pudo copiar. Selecciona el texto o descarga el archivo.",
+h3:"¿Tu IA admite skills?",skills:"Con Node.js instalado, este comando las agrega a Claude Code, Codex, Cursor, Gemini CLI y otras herramientas:",zip:"En la aplicación de Claude, descarga y sube cada skill por separado. Empieza con empleo-tech:",
+pie:"Gratis y de código abierto. La guía orienta, pero no garantiza un empleo.",todo:"Descargar la guía completa",
+persona:"Sobre mí",msg:"Hola. Quiero que sigas esta guía conmigo. Usa mis respuestas, pregúntame solo lo que falte y dame una acción para hoy.",vacio:"sin responder",
+op:{situacion:["Empiezo de cero","Quiero cambiar de carrera","Soy estudiante o recién egresado","Perdí mi trabajo y necesito ingresos","Tengo trabajo y quiero algo mejor","Quiero subir de nivel","Busco trabajo remoto para otro país","Vuelvo después de una pausa"],
+puesto:["No sé todavía","Backend","Frontend","AI engineer","Análisis de datos","QA","DevOps y nube","Otro puesto"],horas:["2 a 4","5 a 10","15 o más"],
+etapa:["Empezar: diagnóstico y plan","Elegir puesto","Aprender o repasar","Crear un proyecto","Mejorar CV y perfiles","Buscar vacantes","Preparar entrevistas","Todo el proceso"],ingles:["Nada o casi nada","Leo textos técnicos","Puedo conversar","Trabajo en inglés"]}},
+en:{titulo:"Your guide to working in tech",lema:"Answer seven questions and get a free guide to use with the AI you already have: ChatGPT, Claude, Gemini or another.",
+h1:"Tell us where you are",situacion:"Your situation",puesto:"Role you're interested in",horas:"Free hours per week",etapa:"What you need now",pais:"Country where you're looking (optional)",ingles:"English level",sabe:"What can you do? Include other kinds of work (optional)",
+privado:"Your answers never leave this page. Don't include your phone, address, ID numbers or company data.",crear:"Create my guide",
+h2:"Your guide is ready",uso:"Copy the text and paste it into a new chat. If the chat says it's too long, download the file and attach it with the message: “Follow this guide with me.” The guide is in Spanish, but your AI will reply in English.",copiar:"Copy guide",bajar:"Download file",texto:"Your guide text",copiado:"Guide copied. Paste it into your chat.",nocopia:"Couldn't copy. Select the text or download the file.",
+h3:"Does your AI support skills?",skills:"With Node.js installed, this command adds them to Claude Code, Codex, Cursor, Gemini CLI and other tools:",zip:"In the Claude app, download and upload each skill separately. Start with empleo-tech:",
+pie:"Free and open source. This guide helps, but it can't guarantee a job.",todo:"Download the full guide",
+persona:"About me",msg:"Hi. I want you to follow this guide with me, in English. Use my answers, ask only for what's missing and give me one action for today.",vacio:"not answered",
+op:{situacion:["I'm starting from zero","I want to change careers","I'm a student or recent graduate","I lost my job and need income","I have a job and want a better one","I want to reach the next level","I want a remote job in another country","I'm returning after a break"],
+puesto:["I don't know yet","Backend","Frontend","AI engineer","Data analysis","QA","DevOps and cloud","Another role"],horas:["2 to 4","5 to 10","15 or more"],
+etapa:["Getting started: diagnosis and plan","Choose a role","Learn or review","Build a project","Improve my resume and profiles","Find jobs","Prepare for interviews","The whole process"],ingles:["Little or none","I read technical texts","I can hold a conversation","I work in English"]}}};
+const PUESTOS=[null,"backend","frontend","ai-engineer","analisis-de-datos","qa","devops",null];
+const ETAPAS=[["elegir-puesto-tech","plan-de-estudio-tech"],["elegir-puesto-tech"],["plan-de-estudio-tech"],["proyecto-portafolio-tech"],["cv-y-perfil-tech"],["buscar-vacantes-tech"],["entrevistas-tech"],GUIA.orden.slice(1)];
+const CAMPOS=["situacion","puesto","horas","etapa","ingles"];
+const $=s=>document.querySelector(s),f=$("#f");
+let L=(navigator.language||"es").startsWith("en")?"en":"es";
+function pintar(){
+  document.documentElement.lang=L;document.title=T[L].titulo;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[L][e.dataset.t]);
+  for(const c of CAMPOS){const i=Math.max(0,f[c].selectedIndex);f[c].replaceChildren(...T[L].op[c].map((x,n)=>new Option(x,n)));f[c].selectedIndex=i}
+  $("#idioma").textContent=L==="es"?"English":"Español";$("#idioma").lang=L==="es"?"en":"es";
+  $("#estado").textContent="";$("#res").hidden=true;
+}
+function guia(){
+  const t=T[L],p=PUESTOS[f.puesto.value],elegidas=["empleo-tech",...ETAPAS[f.etapa.value]];
+  const linea=(n,v)=>`- ${t[n]}: ${v.trim()||t.vacio}`;
+  const yo=[...CAMPOS.map(c=>linea(c,t.op[c][f[c].value])),linea("pais",f.pais.value),linea("sabe",f.sabe.value)];
+  const arch=Object.entries(GUIA.archivos).filter(([r])=>elegidas.includes(r.split("/")[0])&&(!r.includes("/puesto-")||r.endsWith(`/puesto-${p}.md`)));
+  return `${t.msg}\n\n## ${t.persona}\n\n${yo.join("\n")}\n\n${GUIA.intro}`+arch.map(([r,x])=>`\n\n===== ARCHIVO: ${r} =====\n\n${x.trim()}\n`).join("");
+}
+f.addEventListener("submit",e=>{e.preventDefault();$("#salida").value=guia();$("#estado").textContent="";$("#res").hidden=false;$("#listo").focus()});
+f.addEventListener("input",()=>{$("#res").hidden=true});
+$("#idioma").addEventListener("click",()=>{L=L==="es"?"en":"es";pintar()});
+$("#copiar").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#salida").value);$("#estado").textContent=T[L].copiado}catch{$("#salida").select();$("#estado").textContent=T[L].nocopia}});
+$("#bajar").addEventListener("click",()=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([$("#salida").value],{type:"text/markdown"}));a.href=u;a.download=L==="es"?"mi-guia-tech.md":"my-tech-guide.md";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+$("#zips").replaceChildren(...GUIA.orden.map(s=>{const li=document.createElement("li"),a=document.createElement("a");a.href=`descargas/${s}.zip`;a.textContent=s;a.download="";li.append(a);return li}));
+pintar();
+</script>
+</body>
+</html>

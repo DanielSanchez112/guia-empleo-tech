@@ -2,7 +2,7 @@
 
 Integra modelos de IA en productos reales. No es lo mismo que investigar o entrenar modelos.
 
-**Antes de empezar:** necesitas saber programar y crear una API. Si aún no, completa las bases de [backend](backend.md).
+**Antes de empezar:** necesitas saber programar y crear una API. Si aún no, completa las bases de [backend](puesto-backend.md).
 
 ## Bases
 
@@ -47,63 +47,6 @@ Sigue el orden: cada tema prepara el siguiente.
   - **Aprende:** latencia, caché, elección de modelo y registro de llamadas
   - **Practica:** reduce el costo de un flujo y repite las evaluaciones
   - **Listo cuando:** muestras el ahorro y su efecto en la calidad
-
-## Proyecto: asistente con fuentes
-
-Demuestra RAG, evaluación y seguridad, no solo una llamada a una API.
-
-1. Elige entre 20 y 50 documentos públicos que puedas usar legalmente.
-2. Escribe 30 preguntas antes de programar; cinco no deben tener respuesta en los documentos.
-3. Crea una primera versión con búsqueda simple y mídela.
-4. Mejora una parte a la vez y registra cada resultado.
-5. Agrega citas, límites de uso y registro de costo.
-6. Publica una demo o un video y un README con la tabla de resultados.
-
-**Terminado cuando:**
-
-- [ ] Cada respuesta enlaza a su fuente
-- [ ] Reconoce cuando no tiene información
-- [ ] El README muestra calidad, costo y latencia de al menos dos versiones
-- [ ] Explica qué falla todavía
-
-## Repaso para entrevistas
-
-Responde en voz alta antes de abrir cada respuesta.
-
-<details>
-<summary>¿Cómo sabes si un cambio de instrucciones mejoró el sistema?</summary>
-
-Comparo ambas versiones con los mismos casos y un criterio definido antes. Reviso también los casos que empeoraron, el costo y la latencia. Como las respuestas varían, repito las pruebas importantes.
-
-</details>
-
-<details>
-<summary>¿Cuándo usarías RAG y cuándo no?</summary>
-
-Lo uso si la respuesta depende de documentos propios, extensos o cambiantes. No hace falta si el texto cabe en el contexto a un costo razonable, o si basta una consulta SQL.
-
-</details>
-
-<details>
-<summary>¿Cómo reduces respuestas inventadas?</summary>
-
-Doy fuentes relevantes, pido citas y permito responder «no lo sé». Verifico por código lo que se pueda y mido los casos sin respuesta. El riesgo baja, pero no desaparece.
-
-</details>
-
-<details>
-<summary>¿Qué permisos le darías a un agente?</summary>
-
-Los mínimos para la tarea y ligados al usuario. Empiezo con solo lectura, valido cada acción en el servidor y pido aprobación para pagar, borrar o enviar.
-
-</details>
-
-<details>
-<summary>¿Cómo bajarías el costo sin perder calidad?</summary>
-
-Primero mido dónde se gasta. Después pruebo menos contexto, caché, un modelo más económico para tareas simples y procesos por lotes. Conservo solo lo que pase las evaluaciones.
-
-</details>
 
 ## Errores comunes
 
