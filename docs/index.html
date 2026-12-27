@@ -3,66 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Busco trabajo en tecnología: tu guía gratis para usar con IA</title>
-<meta name="description" content="Llena tu cartel y llévate una guía gratuita y personalizada para conseguir trabajo en tecnología con la IA que ya usas.">
-<meta name="theme-color" content="#9ad0ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16305f" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="fuentes/londrina-solid.woff2" as="font" type="font/woff2" crossorigin>
+<title>Guía de empleo tech</title>
+<meta name="description" content="Crea una guía gratuita y personalizada para conseguir trabajo en tecnología con la IA que ya usas.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10131c" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fuentes/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<a class="saltar" href="#cartel" data-t="saltar"></a>
+<a class="saltar" href="#f" data-t="saltar"></a>
 <main>
-  <header>
-    <button type="button" id="idioma"></button>
-    <p class="lema" data-t="lema"></p>
-    <p data-t="como"></p>
+  <div class="datos">
+    <header><strong data-t="marca"></strong><button type="button" id="idioma"></button></header>
+    <h1 data-t="titulo"></h1>
+    <p class="intro" data-t="intro"></p>
     <noscript><p>Esta página necesita JavaScript. También puedes descargar la <a href="guia-completa.md">guía completa</a>. / This page needs JavaScript. You can also download the <a href="guia-completa.md">full guide</a>.</p></noscript>
-  </header>
+    <form id="f">
+      <label><span data-t="situacion"></span><select name="situacion"></select></label>
+      <label><span data-t="puesto"></span><select name="puesto"></select></label>
+      <label><span data-t="horas"></span><select name="horas"></select></label>
+      <label><span data-t="ingles"></span><select name="ingles"></select></label>
+      <label><span data-t="etapa"></span><select name="etapa"></select></label>
+      <label><span data-t="pais"></span><input name="pais" data-p="ejpais" maxlength="60" autocomplete="off"></label>
+      <label class="ancho"><span data-t="sabe"></span><textarea name="sabe" data-p="ejsabe" rows="2" maxlength="1500"></textarea></label>
+      <div class="ancho cierre"><button class="azul" data-t="crear"></button><p data-t="privado"></p></div>
+    </form>
+  </div>
 
-  <form id="f">
-    <div id="cartel" class="cartel">
-      <h1><span data-t="busco"></span> <select name="puesto" data-l="puesto"></select></h1>
-      <p class="pista" data-t="pista"></p>
-      <p class="frase">
-        <span data-t="s1"></span> <select name="situacion" data-l="situacion"></select><span data-t="s2"></span>
-        <select name="horas" data-l="horas"></select> <span data-t="s3"></span>
-        <input name="pais" data-l="pais" data-p="ejpais" maxlength="60" autocomplete="off"><span data-t="s4"></span>
-        <select name="ingles" data-l="ingles"></select>.
-      </p>
-      <label class="se"><span data-t="sabeT"></span><textarea name="sabe" data-p="ejsabe" rows="2" maxlength="1500"></textarea></label>
-      <fieldset>
-        <legend data-t="etapaT"></legend>
-        <div class="tiras" id="tiras"></div>
-      </fieldset>
-    </div>
-    <div class="cierre">
-      <button class="tinta" data-t="crear"></button>
-      <p data-t="privado"></p>
-    </div>
-  </form>
-
-  <section class="hoja" id="res" hidden>
-    <h2 id="listo" tabindex="-1" data-t="h2"></h2>
-    <ol>
-      <li><p data-t="p1"></p><button type="button" class="tinta" id="copiar" data-t="copiar"></button> <button type="button" class="linea" id="bajar" data-t="bajar"></button><p id="estado" role="status"></p></li>
-      <li><p data-t="p2"></p><p class="ias" translate="no"><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a> <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></p></li>
-      <li><p data-t="p3"></p></li>
-    </ol>
-    <details><summary data-t="ver"></summary><textarea id="salida" rows="12" readonly data-l="texto"></textarea></details>
-  </section>
+  <div class="panel" id="panel">
+    <section class="hoja" id="plan">
+      <h2 data-t="planT"></h2>
+      <p class="suave" id="resumen"></p>
+      <ol id="pasos"></ol>
+      <div class="hoy"><h3 data-t="hoyT"></h3><p id="hoy"></p></div>
+      <p class="suave" data-t="planN"></p>
+    </section>
+    <section class="hoja" id="res" hidden>
+      <h2 id="listo" tabindex="-1" data-t="listoT"></h2>
+      <ol class="uso">
+        <li><p data-t="p1"></p><div class="fila"><button type="button" class="azul" id="copiar" data-t="copiar"></button><button type="button" class="linea" id="bajar" data-t="bajar"></button></div><p id="estado" role="status"></p></li>
+        <li><p data-t="p2"></p><div class="fila" translate="no"><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div></li>
+        <li><p data-t="p3"></p></li>
+      </ol>
+      <details><summary data-t="ver"></summary><textarea id="salida" rows="10" readonly data-l="texto"></textarea></details>
+    </section>
+  </div>
 </main>
 
 <footer>
-  <div>
-    <section>
-      <h2 data-t="h3"></h2>
-      <p data-t="skills"></p>
-      <p><code translate="no">npx skills add DanielSanchez112/guia-empleo-tech</code></p>
-      <details><summary data-t="zip"></summary><p data-t="zipT"></p><ul id="zips" translate="no"></ul></details>
-    </section>
-    <p class="pie"><span data-t="pie"></span> <a href="https://github.com/DanielSanchez112/guia-empleo-tech" data-t="codigo"></a> <a href="guia-completa.md" download data-t="todo"></a></p>
-  </div>
+  <section>
+    <h2 data-t="skillsT"></h2>
+    <p data-t="skills"></p>
+    <p><code translate="no">npx skills add DanielSanchez112/guia-empleo-tech</code></p>
+  </section>
+  <section>
+    <h2 data-t="appT"></h2>
+    <p data-t="app"></p>
+    <details><summary data-t="ver7"></summary><ul id="zips" translate="no"></ul></details>
+  </section>
+  <p class="pie"><span data-t="pie"></span> <a href="https://github.com/DanielSanchez112/guia-empleo-tech" data-t="codigo"></a> <a href="guia-completa.md" download data-t="todo"></a></p>
 </footer>
 <script src="datos.js"></script>
 <script src="web.js"></script>

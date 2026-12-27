@@ -59,4 +59,4 @@ Edita solo `skills/`; en `docs/`, `guia-completa.md`, `datos.js` y `descargas/` 
 python3 scripts/construir.py
 ```
 
-Licencia [MIT](LICENSE): puedes usarlo, cambiarlo y compartirlo. Las letras de la web, Londrina Solid y Chivo, usan la [SIL Open Font License](docs/fuentes).
+Licencia [MIT](LICENSE): puedes usarlo, cambiarlo y compartirlo. La letra de la web, Hanken Grotesk, usa la [SIL Open Font License](docs/fuentes).
